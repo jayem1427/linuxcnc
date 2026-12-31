@@ -1115,7 +1115,6 @@ void emcmotCommandHandler_locked(void *arg, long servo_period)
 	        } else {
 		    joint->free_tp.pos_cmd = joint->min_jog_limit;
 	        }
-			joint->free_tp.status = 0;
 	        /* set velocity of jog */
 	        joint->free_tp.max_vel = fabs(emcmotCommand->vel);
 	        /* use max joint accel */
@@ -1192,7 +1191,6 @@ void emcmotCommandHandler_locked(void *arg, long servo_period)
 	        }
 	        /* set target position */
 	        joint->free_tp.pos_cmd = tmp1;
-			joint->free_tp.status = 0;
 	        /* set velocity of jog */
 	        joint->free_tp.max_vel = fabs(emcmotCommand->vel);
 	        /* use max joint accel */
