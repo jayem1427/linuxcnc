@@ -2542,8 +2542,8 @@ class TclCommands(nf.TclCommands):
     def task_stop(*event):
         if s.task_mode == linuxcnc.MODE_AUTO and vars.running_line.get() != 0:
             o.set_highlight_line(vars.running_line.get())
-        comp["abort"] = True
         c.abort()
+        comp["abort"] = True
         c.wait_complete()
         # Hold axisui.abort for 0.3 s after the last press.  A sleep here
         # froze AXIS for 0.3 s per press, so whoever pressed Esc the most,
@@ -4138,6 +4138,13 @@ t.bind("<B1-Leave>", lambda e: "break")
 t.bind("<Button-4>", scroll_up)
 t.bind("<Button-5>", scroll_down)
 t.configure(state="disabled")
+
+class NoHalComponent(dict):
+    """Stands in for the axisui component with AXIS_NO_HAL: takes the pin writes"""
+    def exit(self): pass
+
+if hal_present != 1:
+    comp = NoHalComponent()
 
 if hal_present == 1 :
     comp = hal.component("axisui")
