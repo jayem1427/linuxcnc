@@ -235,6 +235,7 @@ To search in the man pages, use the UNIX tool `apropos`.
 | link:../man/man9/integ.9.html[integ]       |Integrator ||
 | link:../man/man9/invert.9.html[invert]     |Computes the inverse of the input signal. ||
 | link:../man/man9/filter_kalman.9.html[filter_kalman] |Unidimensional Kalman filter, also known as linear quadratic estimation (LQE) ||
+| link:../man/man9/cmdsmooth.9.html[cmdsmooth] |Smooths the position command of all joints with one moving average, so the motion does not excite the machine frame. ||
 | link:../man/man9/knob2float.9.html[knob2float] |Converts counts (probably from an encoder) to a real value. ||
 | link:../man/man9/led_dim.9.html[led_dim]   |HAL component for dimming LEDs ||
 | link:../man/man9/lowpass.9.html[lowpass]   |Low-pass filter | |

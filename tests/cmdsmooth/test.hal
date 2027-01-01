@@ -1,0 +1,26 @@
+setexact_for_test_suite_only
+loadrt cmdsmooth personality=2
+loadrt sampler depth=4000 cfg=ffb
+loadrt threads name1=t period1=1000000
+newsig in real
+newsig en bool
+net in => cmdsmooth.0.in-0 cmdsmooth.0.in-1 sampler.0.pin.0
+net en => cmdsmooth.0.enable-0 cmdsmooth.0.enable-1
+net out cmdsmooth.0.out-1 => sampler.0.pin.1
+net act cmdsmooth.0.active => sampler.0.pin.2
+setp cmdsmooth.0.time1 25
+setp cmdsmooth.0.on 1
+sets in 0
+sets en 1
+addf cmdsmooth.0 t
+addf sampler.0 t
+start
+loadusr -w sleep 0.4
+sets in 100
+loadusr -w sleep 0.1
+sets en 0
+loadusr -w sleep 0.05
+sets in -50
+loadusr -w sleep 0.1
+setp sampler.0.enable 0
+loadusr -w halsampler -n 600
