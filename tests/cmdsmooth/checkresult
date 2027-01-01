@@ -1,0 +1,15 @@
+#!/usr/bin/env python3
+import sys
+rows = [l.split() for l in open(sys.argv[1]) if len(l.split()) == 3]
+rows = [(float(a), float(b), int(c)) for a, b, c in rows]
+def fail(msg):
+    print(msg); sys.exit(1)
+up = next((i for i, r in enumerate(rows) if r[0] == 100), None)
+down = next((i for i, r in enumerate(rows) if r[0] == -50), None)
+if up is None or down is None or up < 50 or len(rows) < down + 20: fail("samples missing")
+if not rows[up][2]: fail("filter did not switch on")
+for n in range(40):
+    want = min(100.0, 4.0 * (n + 1))
+    if abs(rows[up + n][1] - want) > 1e-9: fail("cycle %d: %r, expected %r" % (n, rows[up + n][1], want))
+if rows[up + 40][1] != 100: fail("did not end exactly on the input")
+if any(r[1] != r[0] for r in rows[down:]): fail("a disabled joint must follow at once")

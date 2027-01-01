@@ -1,0 +1,3 @@
+A step goes through cmdsmooth twice. With the filter on, the output must be a
+straight ramp over exactly time1 (25 cycles). With a joint disabled it must
+follow the input at once, and both must end exactly on the input.
